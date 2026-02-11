@@ -1,0 +1,59 @@
+@model IReadOnlyList<IncidentMind.Core.Entities.Service>
+@{
+    ViewData["Title"] = "Services";
+}
+
+<div class="im-page-title-row">
+    <div>
+        <div class="im-page-title">Services</div>
+        <div class="text-muted" style="font-size:0.85rem;">Manage services that can be linked to incidents.</div>
+    </div>
+    <div>
+        <a asp-action="Create" class="btn btn-sm btn-primary">+ New service</a>
+    </div>
+</div>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">@TempData["Message"]</div>
+}
+
+<div class="im-card">
+    <table class="table table-borderless table-sm align-middle mb-0" style="color:#e5e7eb;">
+        <thead class="text-muted" style="font-size:0.75rem;border-bottom:1px solid rgba(55,65,81,0.9);">
+            <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Display name</th>
+                <th scope="col">Team</th>
+                <th scope="col">Critical</th>
+                <th scope="col"></th>
+            </tr>
+        </thead>
+        <tbody style="font-size:0.85rem;">
+        @if (Model.Count == 0)
+        {
+            <tr>
+                <td colspan="5" class="text-center text-muted py-4">No services yet. Create one to link to incidents.</td>
+            </tr>
+        }
+        else
+        {
+            foreach (var s in Model)
+            {
+                <tr style="border-bottom:1px solid rgba(31,41,55,0.9);">
+                    <td><strong>@s.Name</strong></td>
+                    <td>@(s.DisplayName ?? "—")</td>
+                    <td>@(s.Team ?? "—")</td>
+                    <td>@(s.IsCritical ? "Yes" : "No")</td>
+                    <td class="text-end">
+                        <a asp-action="Edit" asp-route-id="@s.Id" class="btn btn-sm btn-outline-light">Edit</a>
+                        <form asp-action="Delete" asp-route-id="@s.Id" method="post" class="d-inline" onsubmit="return confirm('Delete this service?');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        }
+        </tbody>
+    </table>
+</div>

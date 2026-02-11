@@ -1,0 +1,16 @@
+@{
+    ViewData["Title"] = (ViewBag.Section as string ?? "Feature") + " - Coming soon";
+    var sectionName = ViewBag.Section as string ?? "Feature";
+}
+
+<div class="im-page-title-row">
+    <div>
+        <div class="im-page-title">@(sectionName)</div>
+        <div class="text-muted" style="font-size:0.85rem;">This section is planned for a future release.</div>
+    </div>
+</div>
+
+<div class="im-card text-center py-5">
+    <p class="text-muted mb-0">Coming soon.</p>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary mt-3">Back to Dashboard</a>
+</div>

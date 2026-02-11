@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - IncidentMind</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/IncidentMind.Web.styles.css" asp-append-version="true" />
+</head>
+<body class="im-body">
+    <div class="im-app-shell">
+        <header class="im-topbar">
+            <div class="im-topbar-left">
+                <div class="im-logo-dot"></div>
+                <span class="im-logo-text">IncidentMind</span>
+                <span class="im-topbar-env-badge">Prod</span>
+            </div>
+            <div class="im-topbar-right">
+                <span class="im-topbar-user">on-call@team</span>
+                <div class="im-avatar-circle">M</div>
+            </div>
+        </header>
+
+        <div class="im-main">
+            <aside class="im-sidebar">
+                @{
+                    var controller = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+                }
+                <nav class="im-nav">
+                    <a asp-controller="Home" asp-action="Index" class="im-nav-item @(controller == "Home" && ViewContext.RouteData.Values["action"]?.ToString() != "ComingSoon" ? "im-nav-item-active" : "")">
+                        <span class="im-nav-icon">⌂</span>
+                        <span>Dashboard</span>
+                    </a>
+                    <a asp-controller="Incidents" asp-action="Index" class="im-nav-item @(controller == "Incidents" ? "im-nav-item-active" : "")">
+                        <span class="im-nav-icon">⚡</span>
+                        <span>Incidents</span>
+                    </a>
+                    <a asp-controller="Home" asp-action="ComingSoon" asp-route-section="Timeline" class="im-nav-item">
+                        <span class="im-nav-icon">⏱</span>
+                        <span>Timeline</span>
+                    </a>
+                    <a asp-controller="Services" asp-action="Index" class="im-nav-item @(controller == "Services" ? "im-nav-item-active" : "")">
+                        <span class="im-nav-icon">☁</span>
+                        <span>Services</span>
+                    </a>
+                    <a asp-controller="Home" asp-action="ComingSoon" asp-route-section="Analytics" class="im-nav-item">
+                        <span class="im-nav-icon">📊</span>
+                        <span>Analytics</span>
+                    </a>
+                    <a asp-controller="Home" asp-action="ComingSoon" asp-route-section="Runbooks" class="im-nav-item">
+                        <span class="im-nav-icon">📚</span>
+                        <span>Runbooks</span>
+                    </a>
+                    <div class="im-nav-divider"></div>
+                    <a asp-controller="Home" asp-action="ComingSoon" asp-route-section="Settings" class="im-nav-item">
+                        <span class="im-nav-icon">⚙</span>
+                        <span>Settings</span>
+                    </a>
+                </nav>
+            </aside>
+
+            <main class="im-content">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/IncidentMind.Core/IncidentMind.Core.csproj" />
+  <Project Path="src/IncidentMind.Infrastructure/IncidentMind.Infrastructure.csproj" />
+  <Project Path="src/IncidentMind.Web/IncidentMind.Web.csproj" />
+</Solution>

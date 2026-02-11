@@ -1,0 +1,101 @@
+@using IncidentMind.Core.Entities
+@{
+    ViewData["Title"] = "Dashboard";
+    var open = ViewBag.OpenIncidents as IReadOnlyList<Incident> ?? new List<Incident>();
+    var openCount = ViewBag.OpenCount as int? ?? 0;
+    var sev1 = ViewBag.Sev1Count as int? ?? 0;
+    var sev2 = ViewBag.Sev2Count as int? ?? 0;
+    var sev3 = ViewBag.Sev3Count as int? ?? 0;
+    var topService = ViewBag.TopServiceName as string ?? "—";
+    var topServiceCount = ViewBag.TopServiceCount as int? ?? 0;
+}
+
+<div class="im-page-title-row">
+    <div>
+        <div class="im-page-title">Incident dashboard</div>
+        <div class="text-muted" style="font-size:0.85rem;">Real-time view of open incidents and impact.</div>
+    </div>
+    <div>
+        <a asp-controller="Incidents" asp-action="Create" class="btn btn-sm btn-primary">+ New incident</a>
+    </div>
+</div>
+
+<div class="im-chip-row">
+    <span class="im-chip im-chip-primary">• Open: @openCount</span>
+    <span class="im-chip">• Sev1: @sev1</span>
+    <span class="im-chip">• Sev2: @sev2</span>
+    <span class="im-chip">• Sev3: @sev3</span>
+</div>
+
+<div class="im-grid-3">
+    <div class="im-card">
+        <div class="im-card-header">
+            <span>Open incidents</span>
+            <span class="im-card-pill">Sev1–Sev3</span>
+        </div>
+        <div class="im-card-value">@openCount</div>
+        <div class="text-muted" style="font-size:0.8rem;">@sev1 Sev1 • @sev2 Sev2 • @sev3 Sev3</div>
+    </div>
+
+    <div class="im-card">
+        <div class="im-card-header">
+            <span>MTTR (7 days)</span>
+            <span class="im-card-pill" style="background:rgba(234,179,8,0.2);color:#facc15;">Planned</span>
+        </div>
+        <div class="im-card-value">—</div>
+        <div class="text-muted" style="font-size:0.8rem;">Analytics coming soon</div>
+    </div>
+
+    <div class="im-card">
+        <div class="im-card-header">
+            <span>Most impacted service</span>
+            @if (topServiceCount > 0) { <span class="im-status-pill">At risk</span> }
+        </div>
+        <div class="im-card-value">@topService</div>
+        <div class="text-muted" style="font-size:0.8rem;">@(topServiceCount > 0 ? $"{topServiceCount} open incident(s)" : "No open incidents")</div>
+    </div>
+</div>
+
+<div class="im-layout-two-columns">
+    <div class="im-card">
+        <div class="im-card-title">Summary</div>
+        <div class="im-ai-summary">
+            @if (openCount == 0)
+            {
+                <p class="text-muted mb-0">No open incidents. Use <a asp-controller="Incidents" asp-action="Index">Incidents</a> to view all or create one.</p>
+            }
+            else
+            {
+                <p><strong>@openCount active incident(s)</strong> @(topService != "—" ? $"with <strong>{topService}</strong> most impacted." : ".")</p>
+                <p class="mb-0"><a asp-controller="Incidents" asp-action="Index">View all incidents</a> to filter, edit, or run AI analysis.</p>
+            }
+        </div>
+    </div>
+
+    <div class="im-card">
+        <div class="im-card-title">Live incident stream</div>
+        <ul class="list-unstyled small mb-0">
+            @if (open.Count == 0)
+            {
+                <li class="text-muted">No open incidents.</li>
+            }
+            else
+            {
+                @foreach (var i in open.Take(10))
+                {
+                    <li class="mb-2">
+                        <span class="im-status-pill">@i.Severity</span>
+                        <a asp-controller="Incidents" asp-action="Details" asp-route-id="@i.Id"><strong>@i.Key @i.Title</strong></a>
+                        @if (i.Service != null) { <span>(@i.Service.Name)</span> }
+                        <br />
+                        <span class="text-muted">@i.DetectedAt.ToLocalTime().ToString("g") • @i.Status • On-call: @(i.OnCallOwner ?? "—")</span>
+                    </li>
+                }
+            }
+        </ul>
+        @if (open.Count > 0)
+        {
+            <a asp-controller="Incidents" asp-action="Index" class="small">View all</a>
+        }
+    </div>
+</div>

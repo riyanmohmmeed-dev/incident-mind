@@ -1,0 +1,132 @@
+@model IReadOnlyList<IncidentMind.Core.Entities.Incident>
+@using IncidentMind.Core.Entities
+@{
+    ViewData["Title"] = "Incidents";
+}
+
+<div class="im-page-title-row">
+    <div>
+        <div class="im-page-title">Incidents</div>
+        <div class="text-muted" style="font-size:0.85rem;">Recent production incidents ordered by detection time.</div>
+    </div>
+    <div>
+        <a asp-action="Create" class="btn btn-sm btn-primary">+ New incident</a>
+    </div>
+</div>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">@TempData["Message"]</div>
+}
+
+<div class="im-card" style="padding:0.75rem 1rem;margin-bottom:1rem;">
+    <form method="get" asp-action="Index" class="row g-2 align-items-end flex-wrap">
+        <div class="col-auto">
+            <label class="form-label small mb-0">Search</label>
+            <input name="query" type="text" class="form-control form-control-sm" placeholder="Title or key..." value="@ViewBag.Query" style="min-width:140px;" />
+        </div>
+        <div class="col-auto">
+            <label class="form-label small mb-0">Severity</label>
+            <select name="severity" class="form-select form-select-sm" style="min-width:100px;">
+                <option value="">All</option>
+                @foreach (IncidentSeverity s in Enum.GetValues(typeof(IncidentSeverity)))
+                {
+                    @if (ViewBag.SeverityFilter == (int)s)
+                    {
+                        <option value="@((int)s)" selected>@s</option>
+                    }
+                    else
+                    {
+                        <option value="@((int)s)">@s</option>
+                    }
+                }
+            </select>
+        </div>
+        <div class="col-auto">
+            <label class="form-label small mb-0">Status</label>
+            <select name="status" class="form-select form-select-sm" style="min-width:120px;">
+                <option value="">All</option>
+                @foreach (IncidentStatus s in Enum.GetValues(typeof(IncidentStatus)))
+                {
+                    @if (ViewBag.StatusFilter == (int)s)
+                    {
+                        <option value="@((int)s)" selected>@s</option>
+                    }
+                    else
+                    {
+                        <option value="@((int)s)">@s</option>
+                    }
+                }
+            </select>
+        </div>
+        <div class="col-auto">
+            <label class="form-label small mb-0">Service</label>
+            <select name="serviceName" class="form-select form-select-sm" style="min-width:120px;">
+                <option value="">All</option>
+                @foreach (var s in (ViewBag.Services as IReadOnlyList<IncidentMind.Core.Entities.Service>) ?? new List<IncidentMind.Core.Entities.Service>())
+                {
+                    @if (ViewBag.ServiceName == s.Name)
+                    {
+                        <option value="@s.Name" selected>@(s.DisplayName ?? s.Name)</option>
+                    }
+                    else
+                    {
+                        <option value="@s.Name">@(s.DisplayName ?? s.Name)</option>
+                    }
+                }
+            </select>
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-sm btn-primary">Filter</button>
+            <a asp-action="Index" class="btn btn-sm btn-outline-secondary">Clear</a>
+        </div>
+    </form>
+</div>
+
+<div class="im-card">
+    <table class="table table-borderless table-sm align-middle mb-0" style="color:#e5e7eb;">
+        <thead class="text-muted" style="font-size:0.75rem;border-bottom:1px solid rgba(55,65,81,0.9);">
+            <tr>
+                <th scope="col">Key</th>
+                <th scope="col">Title</th>
+                <th scope="col">Severity</th>
+                <th scope="col">Status</th>
+                <th scope="col">Service</th>
+                <th scope="col">Detected</th>
+                <th scope="col"></th>
+            </tr>
+        </thead>
+        <tbody style="font-size:0.85rem;">
+        @if (Model.Count == 0)
+        {
+            <tr>
+                <td colspan="7" class="text-center text-muted py-4">No incidents yet. Create your first incident to start tracking.</td>
+            </tr>
+        }
+        else
+        {
+            foreach (var i in Model)
+            {
+                <tr style="border-bottom:1px solid rgba(31,41,55,0.9);">
+                    <td><strong>@i.Key</strong></td>
+                    <td>@i.Title</td>
+                    <td>
+                        <span class="im-status-pill">
+                            @i.Severity
+                        </span>
+                    </td>
+                    <td>
+                        <span class="im-tag">@i.Status</span>
+                    </td>
+                    <td>@i.Service?.Name ?? "—"</td>
+                    <td>@i.DetectedAt.ToLocalTime().ToString("g")</td>
+                    <td class="text-end">
+                        <a asp-action="Details" asp-route-id="@i.Id" class="btn btn-sm btn-outline-light">View</a>
+                    </td>
+                </tr>
+            }
+        }
+        </tbody>
+    </table>
+</div>
+

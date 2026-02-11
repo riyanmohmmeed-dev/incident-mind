@@ -1,0 +1,43 @@
+@model IncidentMind.Core.Entities.Service
+@{
+    ViewData["Title"] = "New service";
+}
+
+<div class="im-page-title-row">
+    <div>
+        <div class="im-page-title">Create service</div>
+        <div class="text-muted" style="font-size:0.85rem;">Add a service that can be linked to incidents.</div>
+    </div>
+</div>
+
+<div class="im-card">
+    <form asp-action="Create" method="post">
+        <div class="mb-3">
+            <label class="form-label">Name</label>
+            <input name="name" class="form-control" placeholder="e.g. payments-api" required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Display name</label>
+            <input name="displayName" class="form-control" placeholder="e.g. Payments API" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea name="description" rows="2" class="form-control" placeholder="Optional"></textarea>
+        </div>
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label class="form-label">Team</label>
+                <input name="team" class="form-control" placeholder="e.g. Platform" />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label d-block">Critical service</label>
+                <div class="form-check form-check-inline">
+                    <input name="isCritical" type="checkbox" class="form-check-input" value="true" />
+                    <label class="form-check-label">Mark as critical</label>
+                </div>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Create service</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+    </form>
+</div>

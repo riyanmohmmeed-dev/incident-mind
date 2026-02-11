@@ -1,0 +1,104 @@
+@model IncidentMind.Core.Entities.Incident
+@using IncidentMind.Core.Entities
+@{
+    ViewData["Title"] = "Edit " + Model.Key;
+    var services = ViewBag.Services as IReadOnlyList<Service> ?? new List<Service>();
+}
+
+<div class="im-page-title-row">
+    <div>
+        <div class="im-page-title">Edit incident — @Model.Key</div>
+        <div class="text-muted" style="font-size:0.85rem;">Update details, status, and lifecycle.</div>
+    </div>
+</div>
+
+<div class="im-card">
+    <form asp-action="Edit" method="post">
+        <input type="hidden" name="id" value="@Model.Id" />
+        <div class="mb-3">
+            <label class="form-label">Title</label>
+            <input name="title" class="form-control" value="@Model.Title" required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Key</label>
+            <input name="key" class="form-control" value="@Model.Key" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea name="description" rows="4" class="form-control">@Model.Description</textarea>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Service</label>
+            <select name="serviceId" class="form-select">
+                <option value="">— None —</option>
+                @foreach (var s in services)
+                {
+                    @if (Model.ServiceId == s.Id)
+                    {
+                        <option value="@s.Id" selected>@(s.DisplayName ?? s.Name)</option>
+                    }
+                    else
+                    {
+                        <option value="@s.Id">@(s.DisplayName ?? s.Name)</option>
+                    }
+                }
+            </select>
+        </div>
+        <div class="row mb-3">
+            <div class="col-md-4">
+                <label class="form-label">Severity</label>
+                <select name="severity" class="form-select">
+                    @foreach (IncidentSeverity s in Enum.GetValues(typeof(IncidentSeverity)))
+                    {
+                        @if (Model.Severity == s)
+                        {
+                            <option value="@((int)s)" selected>@s</option>
+                        }
+                        else
+                        {
+                            <option value="@((int)s)">@s</option>
+                        }
+                    }
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Status</label>
+                <select name="status" class="form-select">
+                    @foreach (IncidentStatus s in Enum.GetValues(typeof(IncidentStatus)))
+                    {
+                        @if (Model.Status == s)
+                        {
+                            <option value="@((int)s)" selected>@s</option>
+                        }
+                        else
+                        {
+                            <option value="@((int)s)">@s</option>
+                        }
+                    }
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Environment</label>
+                <input name="environment" class="form-control" value="@Model.Environment" />
+            </div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">On-call owner</label>
+            <input name="onCallOwner" class="form-control" value="@Model.OnCallOwner" placeholder="Optional" />
+        </div>
+        @if (Model.AcknowledgedAt.HasValue || Model.MitigatedAt.HasValue || Model.ResolvedAt.HasValue)
+        {
+            <div class="mb-3 text-muted" style="font-size:0.85rem;">
+                Lifecycle: @if (Model.AcknowledgedAt.HasValue) { <span>Acknowledged @Model.AcknowledgedAt.Value.ToLocalTime().ToString("g")</span> }
+                @if (Model.MitigatedAt.HasValue) { <span> • Mitigated @Model.MitigatedAt.Value.ToLocalTime().ToString("g")</span> }
+                @if (Model.ResolvedAt.HasValue) { <span> • Resolved @Model.ResolvedAt.Value.ToLocalTime().ToString("g")</span> }
+            </div>
+        }
+        <button type="submit" class="btn btn-primary">Save changes</button>
+        <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Cancel</a>
+    </form>
+</div>
+
+<p class="mt-3">
+    <a asp-action="Index">← Back to incidents</a>
+</p>

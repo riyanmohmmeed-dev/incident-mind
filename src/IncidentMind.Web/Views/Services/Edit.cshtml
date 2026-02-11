@@ -1,0 +1,43 @@
+@model IncidentMind.Core.Entities.Service
+@{
+    ViewData["Title"] = "Edit " + Model.Name;
+}
+
+<div class="im-page-title-row">
+    <div>
+        <div class="im-page-title">Edit service — @Model.Name</div>
+    </div>
+</div>
+
+<div class="im-card">
+    <form asp-action="Edit" method="post">
+        <input type="hidden" name="id" value="@Model.Id" />
+        <div class="mb-3">
+            <label class="form-label">Name</label>
+            <input name="name" class="form-control" value="@Model.Name" required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Display name</label>
+            <input name="displayName" class="form-control" value="@Model.DisplayName" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea name="description" rows="2" class="form-control">@Model.Description</textarea>
+        </div>
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label class="form-label">Team</label>
+                <input name="team" class="form-control" value="@Model.Team" />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label d-block">Critical service</label>
+                <div class="form-check form-check-inline">
+                    <input name="isCritical" type="checkbox" class="form-check-input" value="true" @(Model.IsCritical ? "checked" : null) />
+                    <label class="form-check-label">Mark as critical</label>
+                </div>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Save changes</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+    </form>
+</div>
