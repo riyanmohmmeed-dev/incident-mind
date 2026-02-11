@@ -75,5 +75,4 @@ IncidentMind/
    ```
 
 ## License
-
-Use as you like for your own projects.
+------------
